@@ -1,0 +1,136 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Appointments | MediCare Laboratory</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-100 min-h-screen">
+
+    <header class="bg-blue-800 text-white p-5">
+        <div class="max-w-6xl mx-auto flex justify-between items-center">
+            <h1 class="text-xl font-bold">MediCare Laboratory</h1>
+            <a href="index.html" class="underline">Home</a>
+        </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto p-5 md:p-8">
+        <h2 class="text-3xl font-bold text-slate-800 mb-2">
+            Appointment Management
+        </h2>
+        <p class="text-slate-500 mb-6">View and manage saved appointments.</p>
+
+        <div class="grid md:grid-cols-3 gap-4 mb-6">
+            <div class="bg-white p-5 rounded-xl shadow">
+                <p class="text-slate-500">Total Appointments</p>
+                <h3 id="total" class="text-3xl font-bold text-blue-700">0</h3>
+            </div>
+            <div class="bg-white p-5 rounded-xl shadow">
+                <p class="text-slate-500">Pending</p>
+                <h3 id="pending" class="text-3xl font-bold text-orange-500">0</h3>
+            </div>
+            <div class="bg-white p-5 rounded-xl shadow">
+                <p class="text-slate-500">Confirmed</p>
+                <h3 id="confirmed" class="text-3xl font-bold text-green-600">0</h3>
+            </div>
+        </div>
+
+        <div class="bg-white rounded-xl shadow overflow-x-auto">
+            <table class="w-full text-left">
+                <thead class="bg-slate-200">
+                    <tr>
+                        <th class="p-3">Name</th>
+                        <th class="p-3">Phone</th>
+                        <th class="p-3">Test</th>
+                        <th class="p-3">Date</th>
+                        <th class="p-3">Status</th>
+                        <th class="p-3">Action</th>
+                    </tr>
+                </thead>
+                <tbody id="appointmentList"></tbody>
+            </table>
+        </div>
+    </main>
+
+    <script src="js/storage.js"></script>
+    <script>
+        const list = document.getElementById("appointmentList");
+
+        function renderAppointments() {
+            const appointments = MediCareStorage.get("medicareAppointments");
+
+            document.getElementById("total").textContent = appointments.length;
+            document.getElementById("pending").textContent =
+                appointments.filter(a => a.status === "Pending").length;
+            document.getElementById("confirmed").textContent =
+                appointments.filter(a => a.status === "Confirmed").length;
+
+            list.innerHTML = "";
+
+            if (!appointments.length) {
+                list.innerHTML = `
+                    <tr><td colspan="6" class="p-6 text-center text-slate-500">
+                        No appointments found.
+                    </td></tr>`;
+                return;
+            }
+
+            appointments.forEach(a => {
+                const row = document.createElement("tr");
+                row.className = "border-t";
+
+                const values = [
+                    a.name, a.phone, a.test, a.date, a.status
+                ];
+
+                values.forEach(value => {
+                    const cell = document.createElement("td");
+                    cell.className = "p-3 text-sm";
+                    cell.textContent = value || "-";
+                    row.appendChild(cell);
+                });
+
+                const actionCell = document.createElement("td");
+                actionCell.className = "p-3 whitespace-nowrap";
+
+                const confirmButton = document.createElement("button");
+                confirmButton.textContent = "Confirm";
+                confirmButton.className = "bg-green-600 text-white px-3 py-2 rounded mr-2";
+                confirmButton.addEventListener("click", () => updateStatus(a.id, "Confirmed"));
+
+                const deleteButton = document.createElement("button");
+                deleteButton.textContent = "Delete";
+                deleteButton.className = "bg-red-600 text-white px-3 py-2 rounded";
+                deleteButton.addEventListener("click", () => deleteAppointment(a.id));
+
+                actionCell.append(confirmButton, deleteButton);
+                row.appendChild(actionCell);
+                list.appendChild(row);
+            });
+        }
+
+        function updateStatus(id, status) {
+            const appointments = MediCareStorage.get("medicareAppointments");
+            const updated = appointments.map(a =>
+                a.id === id ? { ...a, status } : a
+            );
+            MediCareStorage.save("medicareAppointments", updated);
+            renderAppointments();
+        }
+
+        function deleteAppointment(id) {
+            if (!confirm("Delete this appointment?")) return;
+
+            const appointments = MediCareStorage.get("medicareAppointments");
+            const updated = appointments.filter(a => a.id !== id);
+            MediCareStorage.save("medicareAppointments", updated);
+            renderAppointments();
+        }
+
+        renderAppointments();
+    </script>
+</body>
+</html>

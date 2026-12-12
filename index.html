@@ -1,0 +1,390 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>MediCare Diagnostic Laboratory | Trusted Medical Testing</title>
+
+  <meta name="description" content="MediCare Diagnostic Laboratory provides professional diagnostic testing, blood tests, health checkups and laboratory services. Book your appointment today.">
+
+  <meta name="keywords" content="Medical Laboratory, Diagnostic Lab, Blood Tests, CBC Test, Health Checkup, MediCare Diagnostic Laboratory">
+
+  <meta name="author" content="MediCare Diagnostic Laboratory">
+  <meta name="robots" content="index, follow">
+
+  <meta property="og:title" content="MediCare Diagnostic Laboratory">
+  <meta property="og:description" content="Professional diagnostic testing and laboratory services.">
+  <meta property="og:type" content="website">
+
+  <meta name="theme-color" content="#0755c9">
+
+  <link rel="canonical" href="https://YOUR-DOMAIN.com/">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['DM Sans', 'sans-serif']
+          },
+          colors: {
+            medical: {
+              50: '#eff6ff',
+              100: '#dbeafe',
+              500: '#1677e8',
+              600: '#0755c9',
+              700: '#0645a5',
+              900: '#102b52'
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="font-sans text-slate-800 bg-white">
+
+  <!-- Top Bar -->
+  <div class="bg-medical-900 text-white text-sm py-3">
+    <div class="max-w-7xl mx-auto px-5 flex flex-wrap justify-between gap-2">
+      <p>Professional Diagnostic & Laboratory Services</p>
+      <p>Mon - Sat: 8:00 AM - 8:00 PM</p>
+    </div>
+  </div>
+
+  <!-- Navbar -->
+  <header class="sticky top-0 z-50 bg-white shadow-sm">
+    <nav class="max-w-7xl mx-auto px-5 py-4 flex justify-between items-center">
+
+      <a href="index.html" class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-xl bg-medical-600 text-white flex items-center justify-center text-2xl font-bold">
+          +
+        </div>
+
+        <div>
+          <h1 class="text-xl font-extrabold text-medical-900">
+            MediCare
+          </h1>
+          <p class="text-xs tracking-wider text-slate-500">
+            DIAGNOSTIC LABORATORY
+          </p>
+        </div>
+      </a>
+
+      <div id="navMenu" class="nav-menu hidden md:flex items-center gap-8">
+        <a href="#home" class="nav-link">Home</a>
+        <a href="#services" class="nav-link">Services</a>
+        <a href="#tests" class="nav-link">Tests</a>
+        <a href="#about" class="nav-link">About</a>
+        <a href="#contact" class="nav-link">Contact</a>
+
+        <a href="#appointment" class="bg-medical-600 hover:bg-medical-700 text-white px-5 py-3 rounded-xl font-semibold transition">
+          Book Appointment
+        </a>
+      </div>
+
+      <button id="menuBtn"
+        class="md:hidden text-2xl text-medical-900"
+        aria-label="Toggle navigation"
+        aria-expanded="false">
+        ☰
+      </button>
+
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-section">
+      <div class="max-w-7xl mx-auto px-5 py-20 md:py-28 grid md:grid-cols-2 gap-12 items-center">
+
+        <div>
+          <span class="inline-block bg-blue-100 text-medical-700 px-4 py-2 rounded-full text-sm font-bold mb-6">
+            YOUR HEALTH, OUR PRIORITY
+          </span>
+
+          <h2 class="text-4xl md:text-6xl font-extrabold text-medical-900 leading-tight">
+            Accurate Testing.
+            <span class="text-medical-600">Better Health.</span>
+          </h2>
+
+          <p class="text-slate-600 text-lg mt-6 leading-relaxed max-w-lg">
+            Your trusted diagnostic partner for professional laboratory testing and health checkup services.
+          </p>
+
+          <div class="flex flex-wrap gap-4 mt-8">
+            <a href="#appointment" class="primary-btn">
+              Book Your Test →
+            </a>
+
+            <a href="#services" class="secondary-btn">
+              Explore Services
+            </a>
+          </div>
+
+          <div class="flex flex-wrap gap-8 mt-10">
+            <div>
+              <h3 class="text-2xl font-extrabold text-medical-900">Quality</h3>
+              <p class="text-sm text-slate-500">Testing Focus</p>
+            </div>
+
+            <div>
+              <h3 class="text-2xl font-extrabold text-medical-900">Care</h3>
+              <p class="text-sm text-slate-500">Patient First</p>
+            </div>
+
+            <div>
+              <h3 class="text-2xl font-extrabold text-medical-900">Trust</h3>
+              <p class="text-sm text-slate-500">Our Priority</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-image">
+          <img
+            src="https://images.unsplash.com/photo-1579684385127-1ef15d508118?w=1000"
+            alt="Medical professional working in a diagnostic laboratory"
+            fetchpriority="high"
+          >
+
+          <div class="floating-card">
+            <div class="text-3xl">🧪</div>
+            <div>
+              <h3 class="font-bold text-medical-900">Diagnostic Care</h3>
+              <p class="text-sm text-slate-500">Your health matters</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Services -->
+    <section id="services" class="py-20 bg-white">
+      <div class="max-w-7xl mx-auto px-5">
+
+        <div class="text-center mb-12">
+          <p class="section-label">OUR SERVICES</p>
+          <h2 class="section-title">Laboratory Services</h2>
+          <p class="text-slate-500 mt-3">Diagnostic services designed around your healthcare needs.</p>
+        </div>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+
+          <article class="service-card">
+            <div class="service-icon">🩸</div>
+            <h3>Blood Testing</h3>
+            <p>Routine blood tests and diagnostic screening services.</p>
+          </article>
+
+          <article class="service-card">
+            <div class="service-icon">🔬</div>
+            <h3>Pathology</h3>
+            <p>Laboratory analysis to support medical diagnosis.</p>
+          </article>
+
+          <article class="service-card">
+            <div class="service-icon">🧬</div>
+            <h3>Biochemistry</h3>
+            <p>Specialized biochemical testing services.</p>
+          </article>
+
+          <article class="service-card">
+            <div class="service-icon">🩺</div>
+            <h3>Health Checkups</h3>
+            <p>Health screening packages for routine checkups.</p>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Popular Tests -->
+    <section id="tests" class="py-20 bg-blue-50">
+      <div class="max-w-7xl mx-auto px-5">
+
+        <div class="text-center mb-12">
+          <p class="section-label">POPULAR TESTS</p>
+          <h2 class="section-title">Explore Our Tests</h2>
+          <p class="text-slate-500 mt-3">Choose a test to learn more about our services.</p>
+        </div>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+
+          <article class="test-card">
+            <span>🩸</span>
+            <h3>CBC Test</h3>
+            <p>Complete Blood Count testing.</p>
+            <a href="#appointment">Book Now →</a>
+          </article>
+
+          <article class="test-card">
+            <span>🧪</span>
+            <h3>LFT Test</h3>
+            <p>Liver Function Test.</p>
+            <a href="#appointment">Book Now →</a>
+          </article>
+
+          <article class="test-card">
+            <span>💧</span>
+            <h3>RFT Test</h3>
+            <p>Renal Function Test.</p>
+            <a href="#appointment">Book Now →</a>
+          </article>
+
+          <article class="test-card">
+            <span>🦋</span>
+            <h3>Thyroid Profile</h3>
+            <p>Thyroid hormone testing.</p>
+            <a href="#appointment">Book Now →</a>
+          </article>
+
+          <article class="test-card">
+            <span>🍬</span>
+            <h3>Blood Sugar</h3>
+            <p>Blood glucose testing.</p>
+            <a href="#appointment">Book Now →</a>
+          </article>
+
+          <article class="test-card">
+            <span>❤️</span>
+            <h3>Lipid Profile</h3>
+            <p>Cholesterol and lipid testing.</p>
+            <a href="#appointment">Book Now →</a>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section id="about" class="py-20">
+      <div class="max-w-7xl mx-auto px-5 grid md:grid-cols-2 gap-12 items-center">
+
+        <div>
+          <img
+            src="./assets/images/laborty image.jpg"
+            alt="Laboratory diagnostic equipment"
+            class="rounded-3xl w-full h-80 object-cover"
+            loading="lazy"
+          >
+        </div>
+
+        <div>
+          <p class="section-label">ABOUT MEDICARE</p>
+          <h2 class="section-title text-left">Committed to Your Better Health</h2>
+
+          <p class="text-slate-600 leading-relaxed mt-5">
+            MediCare Diagnostic Laboratory aims to make diagnostic services accessible and convenient through a patient-focused experience.
+          </p>
+
+          <ul class="mt-7 space-y-4 text-slate-700">
+            <li>✓ Patient-focused services</li>
+            <li>✓ Convenient appointment booking</li>
+            <li>✓ Clear and accessible information</li>
+            <li>✓ Professional laboratory care</li>
+          </ul>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Appointment -->
+    <section id="appointment" class="py-20 bg-medical-900">
+      <div class="max-w-3xl mx-auto px-5 text-center">
+
+        <p class="text-blue-300 font-bold tracking-widest">ONLINE BOOKING</p>
+
+        <h2 class="text-3xl md:text-4xl font-extrabold text-white mt-3">
+          Book Your Laboratory Appointment
+        </h2>
+
+        <p class="text-blue-100 mt-4">
+          Fill out the form to request an appointment.
+        </p>
+
+        <form id="appointmentForm" class="bg-white rounded-3xl p-7 md:p-10 mt-10 text-left grid sm:grid-cols-2 gap-5">
+
+          <div>
+            <label for="patientName">Patient Name</label>
+            <input id="patientName" name="patientName" type="text" required maxlength="80" placeholder="Enter full name">
+          </div>
+
+          <div>
+            <label for="phone">Mobile Number</label>
+            <input id="phone" name="phone" type="tel" required maxlength="20" placeholder="03XXXXXXXXX">
+          </div>
+
+          <div>
+            <label for="testName">Select Test</label>
+            <select id="testName" name="testName" required>
+              <option value="">Choose a test</option>
+              <option>CBC Test</option>
+              <option>LFT Test</option>
+              <option>RFT Test</option>
+              <option>Thyroid Profile</option>
+              <option>Blood Sugar</option>
+              <option>Lipid Profile</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="appointmentDate">Appointment Date</label>
+            <input id="appointmentDate" name="appointmentDate" type="date" required>
+          </div>
+
+          <div class="sm:col-span-2">
+            <button type="submit" class="primary-btn w-full">
+              Submit Appointment Request →
+            </button>
+          </div>
+
+          <p id="formMessage" class="sm:col-span-2 text-sm" role="status" aria-live="polite"></p>
+
+        </form>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="py-20">
+      <div class="max-w-7xl mx-auto px-5 text-center">
+        <p class="section-label">CONTACT US</p>
+        <h2 class="section-title">We're Here to Help</h2>
+        <p class="text-slate-500 mt-4">
+          Contact our laboratory for appointment and service information.
+        </p>
+        <a href="mailto:info@example.com" class="primary-btn inline-block mt-7">
+          Email Us →
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-medical-900 text-white py-10">
+    <div class="max-w-7xl mx-auto px-5 text-center">
+      <h2 class="text-2xl font-extrabold">MediCare Diagnostic Laboratory</h2>
+      <p class="text-blue-200 mt-3">Your Health, Our Priority.</p>
+      <p class="text-sm text-blue-200 mt-8">
+        © <span id="currentYear"></span> MediCare Diagnostic Laboratory. All rights reserved.
+      </p>
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,88 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us | MediCare Laboratory</title>
+    <meta name="description" content="Contact MediCare Diagnostic Laboratory for information about laboratory tests and services.">
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-50">
+
+    <header class="bg-blue-800 text-white p-5">
+        <div class="max-w-6xl mx-auto flex justify-between">
+            <h1 class="font-bold text-xl">MediCare Laboratory</h1>
+            <a href="index.html">Home</a>
+        </div>
+    </header>
+
+    <main class="max-w-5xl mx-auto px-5 py-12">
+        <div class="text-center mb-10">
+            <h2 class="text-4xl font-bold text-slate-800">Contact Us</h2>
+            <p class="text-slate-500 mt-3">We are here to help you.</p>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-8">
+            <div class="bg-white rounded-xl shadow p-7">
+                <h3 class="text-2xl font-bold mb-5">Get In Touch</h3>
+                <p class="mb-4 text-slate-600">Phone: Add your laboratory phone number</p>
+                <p class="mb-4 text-slate-600">Email: Add your laboratory email</p>
+                <p class="mb-4 text-slate-600">Address: Add your laboratory address</p>
+                <p class="text-slate-600">Opening Hours: Add your working hours</p>
+            </div>
+
+            <form id="contactForm" class="bg-white rounded-xl shadow p-7 space-y-4">
+                <h3 class="text-2xl font-bold">Send a Message</h3>
+
+                <input id="contactName" required placeholder="Your Name"
+                    class="w-full border rounded-lg p-3">
+
+                <input id="contactEmail" type="email" required placeholder="Your Email"
+                    class="w-full border rounded-lg p-3">
+
+                <input id="contactPhone" type="tel" placeholder="Phone Number"
+                    class="w-full border rounded-lg p-3">
+
+                <textarea id="contactMessage" required rows="5"
+                    placeholder="Your Message"
+                    class="w-full border rounded-lg p-3"></textarea>
+
+                <button class="w-full bg-blue-700 hover:bg-blue-800 text-white p-3 rounded-lg">
+                    Send Message
+                </button>
+                <p id="contactFeedback" class="text-sm"></p>
+            </form>
+        </div>
+    </main>
+
+    <script src="js/storage.js"></script>
+    <script>
+        document.getElementById("contactForm").addEventListener("submit", function(e) {
+            e.preventDefault();
+
+            const message = {
+                id: Date.now(),
+                name: document.getElementById("contactName").value.trim(),
+                email: document.getElementById("contactEmail").value.trim(),
+                phone: document.getElementById("contactPhone").value.trim(),
+                message: document.getElementById("contactMessage").value.trim(),
+                createdAt: new Date().toISOString()
+            };
+
+            const saved = MediCareStorage.add("medicareContacts", message);
+
+            const feedback = document.getElementById("contactFeedback");
+
+            if (saved) {
+                feedback.textContent = "Your message has been saved.";
+                feedback.className = "text-sm text-green-600";
+                this.reset();
+            } else {
+                feedback.textContent = "Unable to save your message.";
+                feedback.className = "text-sm text-red-600";
+            }
+        });
+    </script>
+</body>
+</html>

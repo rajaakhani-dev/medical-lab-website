@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+
+Disallow: /admin/
+Disallow: /appointments.html
+
+Sitemap: https://medicare-diagnostic-laboratory.web.app/sitemap.xml

@@ -1,0 +1,145 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>MediCare | Admin Dashboard</title>
+  <meta name="robots" content="noindex, nofollow">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="admin.css">
+</head>
+
+<body class="bg-slate-100">
+
+  <div class="dashboard">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="brand">
+        <span class="logo">+</span>
+        <div>
+          <h2>MediCare</h2>
+          <p>ADMIN PANEL</p>
+        </div>
+      </div>
+
+      <nav>
+        <a href="index.html" class="active">▦ Dashboard</a>
+        <a href="#appointments">▤ Appointments</a>
+        <a href="../index.html">↗ View Website</a>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <p>Diagnostic Laboratory</p>
+        <small>Management Panel</small>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+      <header class="topbar">
+        <div>
+          <h1>Dashboard Overview</h1>
+          <p>Welcome to MediCare management system.</p>
+        </div>
+
+        <div class="admin-profile">
+          <span>👨‍💼</span>
+          <div>
+            <strong>Administrator</strong>
+            <small>Demo Mode</small>
+          </div>
+        </div>
+      </header>
+
+      <!-- Statistics -->
+      <section class="stats-grid">
+
+        <div class="stat-card">
+          <span>Total Appointments</span>
+          <h2 id="totalCount">0</h2>
+          <small>All bookings</small>
+        </div>
+
+        <div class="stat-card">
+          <span>Pending</span>
+          <h2 id="pendingCount">0</h2>
+          <small>Awaiting review</small>
+        </div>
+
+        <div class="stat-card">
+          <span>Confirmed</span>
+          <h2 id="confirmedCount">0</h2>
+          <small>Approved bookings</small>
+        </div>
+
+        <div class="stat-card">
+          <span>Completed</span>
+          <h2 id="completedCount">0</h2>
+          <small>Finished bookings</small>
+        </div>
+
+      </section>
+
+      <!-- Appointments -->
+      <section class="appointments-section" id="appointments">
+
+        <div class="section-header">
+          <div>
+            <h2>Appointments Management</h2>
+            <p>Manage patient booking requests.</p>
+          </div>
+
+          <button id="refreshBtn" class="refresh-btn">
+            ↻ Refresh
+          </button>
+        </div>
+
+        <div class="search-box">
+          <input
+            type="search"
+            id="searchInput"
+            placeholder="Search patient name or test..."
+          >
+        </div>
+
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Patient</th>
+                <th>Phone</th>
+                <th>Test</th>
+                <th>Date</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+
+            <tbody id="appointmentTable">
+              <tr>
+                <td colspan="6">Loading appointments...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p id="emptyMessage"></p>
+
+      </section>
+
+      <footer>
+        © 2026 MediCare Diagnostic Laboratory
+      </footer>
+
+    </main>
+
+  </div>
+
+  <script src="admin.js"></script>
+</body>
+</html>
